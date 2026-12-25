@@ -1,0 +1,35 @@
+---
+/** GalleryModal: the popup, filled in by scripts/gallery.ts.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <GalleryModal /> */
+import { galleryModalText } from "../../data/content";
+---
+
+
+    <div
+      class="gallery-modal flex [position:fixed] inset-0 [z-index:9999] [background:rgba(20,15,8,0.88)] items-center justify-center [padding:var(--space-lg)] opacity-0 [visibility:hidden] [transition:opacity_0.28s_ease,visibility_0.28s_ease] [&.is-open]:opacity-100 [&.is-open]:[visibility:visible]"
+      id="galleryModal" data-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="galleryModalTitle"
+    >
+      <div class="gallery-modal__inner relative [max-width:860px] w-full [background:var(--bg-primary)] rounded-(--br-lg) overflow-hidden shadow-(--shadow-xl) [transform:translateY(16px)_scale(0.97)] [transition:transform_0.32s_cubic-bezier(0.16,1,0.3,1),opacity_0.28s_ease] opacity-0">
+        <button
+          class="gallery-modal__close absolute [top:14px] [right:14px] [width:38px] [height:38px] rounded-(--br-full) [background:rgba(20,15,8,0.55)] text-(--clr-white) flex items-center justify-center [font-size:1rem] cursor-pointer [transition:background_var(--transition-fast),transform_var(--transition-fast)] [z-index:2] [line-height:1] hover:[background:rgba(20,15,8,0.82)] hover:[transform:scale(1.08)]"
+          id="galleryModalClose" data-modal-close
+          aria-label={galleryModalText.closePreview}
+        >
+          ✕
+        </button>
+        <img class="gallery-modal__img w-full [max-height:65vh] [object-fit:contain] [background:#1a0810] block max-[601px]:[max-height:55vh]" id="galleryModalImg" data-modal-img src="" alt="" />
+        <div class="gallery-modal__caption flex flex-col [gap:6px] [padding:var(--space-md)_var(--space-lg)] [border-top:1px_solid_var(--clr-border)]">
+          <span class="gallery-modal__title [font-family:var(--font-serif)] [font-size:var(--fs-h3)] [font-weight:var(--fw-medium)] text-(--clr-section-heading)" id="galleryModalTitle" data-modal-title></span>
+          <span
+            class="gallery-modal__location [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.12em] uppercase text-(--clr-eyebrow)"
+            id="galleryModalLocation" data-modal-location
+          ></span>
+        </div>
+      </div>
+    </div>
+
+    

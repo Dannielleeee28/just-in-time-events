@@ -1,0 +1,16 @@
+---
+/** HomeMission: the mission and vision image.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeMission /> */
+import Section from "../ui/Section.astro";
+/** HOME MISSION section. */
+import { homeMissionText } from "../../data/content";
+---
+
+<Section animation="fade-up" class="mission section [padding-block:0]!" aria-hidden="true">
+        <img
+          width="1920" height="1080" src="/assets/medias/images/JIT-Mission-Vission.jpg"
+          alt={homeMissionText.missionAndVision}
+          loading="lazy"
+        />
+      </Section>

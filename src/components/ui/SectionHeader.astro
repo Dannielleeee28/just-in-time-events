@@ -1,0 +1,11 @@
+---
+/** SECTION HEADER: small label, two-tone heading and optional intro.
+ *  USAGE: <SectionHeader eyebrow="..." title="..." accent="..." intro="..." /> */
+interface Props { eyebrow: string; title: string; accent?: string; intro?: string; id?: string; class?: string; }
+const { eyebrow, title, accent, intro, id, class: className } = Astro.props;
+---
+<div class:list={["section__header", className]}>
+  <p class="section-eyebrow">{eyebrow}</p>
+  <h2 id={id}>{title}{accent && <Fragment> <br /> <span class="accent-em">{accent}</span></Fragment>}</h2>
+  {intro && <p>{intro}</p>}
+</div>

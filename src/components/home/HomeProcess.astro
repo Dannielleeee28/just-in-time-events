@@ -1,0 +1,40 @@
+---
+/** HomeProcess: the numbered steps from `steps`.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeProcess /> */
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+/** HOME PROCESS section. */
+import { steps } from "../../data/home";
+
+// Dividers and spacing for each of the four steps (top-left to bottom-right)
+const edges = [
+  'pr-12 pb-12 [border-right:0.3px_solid_var(--clr-border)] [border-bottom:0.3px_solid_var(--clr-border)]',
+  'pl-12 pb-12 [border-left:0.3px_solid_var(--clr-border)] [border-bottom:0.3px_solid_var(--clr-border)]',
+  'pr-12 pt-12 [border-right:0.3px_solid_var(--clr-border)] [border-top:0.3px_solid_var(--clr-border)]',
+  'pl-12 pt-12 [border-left:0.3px_solid_var(--clr-border)] [border-top:0.3px_solid_var(--clr-border)]',
+];
+import { homeProcessText } from "../../data/content";
+---
+
+<Section animation="zoom"
+        class="section max-lg:py-10"
+        id="process"
+        aria-labelledby="process__title"
+      >
+        <div class="container">
+          <SectionHeader eyebrow={homeProcessText.howWeWork} id="process__title" title={homeProcessText.ourPlanningProcess} accent={homeProcessText.stepByStep} intro={homeProcessText.aSeamlessStress} />
+
+          <ol class="mx-auto mt-20 grid max-w-[900px] grid-cols-2 max-[769px]:grid-cols-1 max-[769px]:gap-12">
+            {steps.map((step, i) => (
+  <li class:list={["flex justify-start gap-(--space-lg) max-[769px]:[border:none] max-[769px]:p-0", edges[i]]}>
+    <div class="-mt-[11px] font-serif text-[3rem] leading-none font-normal text-(--clr-accent-02)">0{i + 1}</div>
+    <div class="process__step--content">
+      <h3 class="mb-(--space-md) font-serif text-(length:--fs-h4) font-medium">{step.title}</h3>
+      <p class="text-[0.92rem] leading-[1.8] text-(--clr-muted)">{step.body}</p>
+    </div>
+  </li>
+))}
+          </ol>
+        </div>
+      </Section>

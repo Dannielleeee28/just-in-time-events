@@ -1,0 +1,190 @@
+---
+/** HomeContact: contact details and inquiry form (scripts/form.ts).
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeContact /> */
+import Section from "../ui/Section.astro";
+/** HOME CONTACT section. */
+import { homeContactText } from "../../data/content";
+---
+
+<Section animation="zoom"
+        class="contact section section--muted max-[1024px]:[padding-block:40px]!"
+        id="contact-us"
+        aria-labelledby="contact__title"
+      >
+        <div class="contact__grid container grid [grid-template-columns:repeat(2,1fr)] gap-(--space-3xl) [align-items:start] max-[1025px]:[grid-template-columns:1fr]">
+          <div class="contact__content flex flex-col gap-(--space-md) [max-width:420px] [position:sticky] [top:calc(var(--nav-height)_+_var(--space-xl))] max-[1025px]:[position:static] max-[1025px]:[max-width:100%]">
+            <p class="section-eyebrow">{homeContactText.letSConnect}</p>
+            <h2 id="contact__title">
+              {homeContactText.beginYour} <br />
+              <span class="accent-em">{homeContactText.eventJourney}</span>
+            </h2>
+            <p>
+              {homeContactText.weDLove}
+            </p>
+            <div class="contact__details flex flex-col gap-(--space-sm) [padding-top:var(--space-md)] [border-top:1px_solid_var(--clr-accent-02)]">
+              <div class="contact__detail-item flex flex-col [gap:2px]">
+                <span class="contact__detail-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.12em] uppercase text-(--clr-eyebrow)">{homeContactText.email}</span>
+                <a
+                  href="mailto:justintime.eventplanner@gmail.com"
+                  class="contact__detail-value [font-size:var(--fs-text-sm)] text-(--clr-text) [transition:color_var(--transition-fast)]"
+                  >{homeContactText.justintimeEventplannerGmail}
+                </a>
+              </div>
+              <div class="contact__detail-item flex flex-col [gap:2px]">
+                <span class="contact__detail-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.12em] uppercase text-(--clr-eyebrow)">{homeContactText.phone}</span>
+                <a href="tel:+639XXXXXXXXX" class="contact__detail-value [font-size:var(--fs-text-sm)] text-(--clr-text) [transition:color_var(--transition-fast)]"
+                  >{homeContactText.n639XxXxx}</a
+                >
+              </div>
+              <div class="contact__detail-item flex flex-col [gap:2px]">
+                <span class="contact__detail-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.12em] uppercase text-(--clr-eyebrow)">{homeContactText.basedIn}</span>
+                <span class="contact__detail-value [font-size:var(--fs-text-sm)] text-(--clr-text) [transition:color_var(--transition-fast)]">{homeContactText.santaRosaLaguna}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__form bg-(--bg-primary) rounded-(--br-lg) [padding:var(--space-3xl)] [border:1px_solid_var(--clr-border)] shadow-(--shadow-lg) max-[601px]:[padding:var(--space-xl)_var(--space-md)]">
+            <form id="contact-form" data-form novalidate>
+              
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Event Inquiry — Just In Time"
+              />
+              <input type="hidden" name="_captcha" value="false" />
+              
+              <input
+                type="hidden"
+                name="_next"
+                value="https://yoursite.com/#contact-us"
+              />
+              <input
+                type="text"
+                name="_honey"
+                style="display: none"
+                tabindex="-1"
+                aria-hidden="true"
+              />
+
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label" for="first_name">{homeContactText.firstName}</label>
+                  <input
+                    class="form__input"
+                    type="text"
+                    id="first_name"
+                    name="First Name"
+                    placeholder={homeContactText.justineAdel}
+                    required
+                  />
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="last_name">{homeContactText.lastName}</label>
+                  <input
+                    class="form__input"
+                    type="text"
+                    id="last_name"
+                    name="Last Name"
+                    placeholder={homeContactText.laid}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="email">{homeContactText.emailAddress}</label>
+                <input
+                  class="form__input"
+                  type="email"
+                  id="email"
+                  name="Email"
+                  placeholder={homeContactText.justineExampleCom}
+                  required
+                />
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="phone">{homeContactText.phoneNumber}</label>
+                <input
+                  class="form__input"
+                  type="tel"
+                  id="phone"
+                  name="Phone"
+                  placeholder={homeContactText.n639XxXxx}
+                />
+              </div>
+
+              <div class="form__row">
+                <div class="form__field">
+                  <label class="form__label" for="event_type">{homeContactText.eventType}</label>
+                  <select
+                    class="form__input form__select"
+                    id="event_type"
+                    name="Event Type"
+                    required
+                  >
+                    <option value="" disabled selected>{homeContactText.select}</option>
+                    <option>{homeContactText.wedding}</option>
+                    <option>{homeContactText.corporateEvent}</option>
+                    <option>{homeContactText.birthdayParty}</option>
+                    <option>{homeContactText.debut18Th}</option>
+                    <option>{homeContactText.other}</option>
+                  </select>
+                </div>
+                <div class="form__field">
+                  <label class="form__label" for="guest_count"
+                    >{homeContactText.estimatedGuests}</label
+                  >
+                  <input
+                    class="form__input"
+                    type="number"
+                    id="guest_count"
+                    name="Guest Count"
+                    placeholder={homeContactText.eG150}
+                    min="1"
+                  />
+                </div>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="event_date">{homeContactText.eventDate}</label>
+                <input
+                  class="form__input"
+                  type="date"
+                  id="event_date"
+                  name="Event Date"
+                />
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="message"
+                  >{homeContactText.tellUsAbout}</label
+                >
+                <textarea
+                  class="form__input form__textarea"
+                  id="message"
+                  name="Message"
+                  placeholder={homeContactText.themeVenuePreferences}
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-secondary form__submit"
+                id="submit-btn" data-submit
+              >
+                {homeContactText.sendInquiry}
+              </button>
+            </form>
+
+            <div class="form__success" id="form-success" data-success aria-live="polite">
+              <div class="form__success--icon">✦</div>
+              <h3>{homeContactText.thankYouFor}</h3>
+              <p>
+                {homeContactText.weLlBe}
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>

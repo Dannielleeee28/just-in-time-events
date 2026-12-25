@@ -1,0 +1,24 @@
+---
+/** Header: logo and menu (scripts/header.ts).
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <Header /> */
+import { navLinks } from "../../data/site";
+const link = "header__navbar--links relative pb-(--space-xs) before:absolute before:bottom-0 before:left-0 before:w-0 before:content-[''] before:[border-bottom:1.5px_solid_var(--clr-section-heading)] before:[transition:var(--transition-slow)] hover:before:w-full [&.active]:before:w-full group-[.scrolled]/header:before:[border-bottom-color:var(--clr-text)] max-[921px]:before:hidden max-[921px]:block max-[921px]:w-full max-[921px]:py-(--space-md) max-[921px]:text-(length:--fs-h5) max-[921px]:font-normal max-[921px]:normal-case max-[921px]:tracking-[0.02em] max-[921px]:text-(--clr-black)";
+const bar = "block h-0.5 w-[25px] bg-(--clr-black) [transition:transform_0.3s_ease,opacity_0.3s_ease]";
+import { headerText } from "../../data/content";
+---
+
+<header data-header class="header group/header fixed inset-x-0 top-0 z-999 h-(--nav-height) [transition:background-color_var(--transition-slow),box-shadow_var(--transition-slow)] [&.scrolled]:bg-(--bg-primary) [&.scrolled]:shadow-(--shadow-md)">
+  <nav class="container relative flex h-full items-center justify-between py-(--space-md) max-[921px]:w-full max-[921px]:max-w-full max-[921px]:px-(--space-xs)" aria-label={headerText.mainNavigation}>
+    <a href="/"><img src="/assets/brand/JIT-Logo.png" width="250" alt={headerText.justInTime} /></a>
+    <button id="burgerBtn" data-menu-button aria-label={headerText.toggleMenu} aria-expanded="false" class="group/burger hidden cursor-pointer flex-col gap-[5px] p-2 max-[921px]:flex">
+      <span class:list={[bar, "group-[.is-open]/burger:[transform:translateY(7px)_rotate(45deg)]"]}></span>
+      <span class:list={[bar, "group-[.is-open]/burger:opacity-0"]}></span>
+      <span class:list={[bar, "group-[.is-open]/burger:[transform:translateY(-7px)_rotate(-45deg)]"]}></span>
+    </button>
+    <ul id="mobileMenu" data-menu class="flex items-center justify-center gap-(--space-lg) text-(length:--fs-text-xs) font-medium leading-(--lh-tight) tracking-[1.2px] uppercase text-(--clr-section-heading) group-[.scrolled]/header:text-(--clr-text) max-[921px]:absolute max-[921px]:top-(--nav-height) max-[921px]:inset-x-0 max-[921px]:w-full max-[921px]:flex-col max-[921px]:items-start max-[921px]:gap-0 max-[921px]:bg-(--bg-primary) max-[921px]:max-h-0 max-[921px]:overflow-hidden max-[921px]:opacity-0 max-[921px]:[transform:translateY(-8px)] max-[921px]:[transition:max-height_0.4s_ease,opacity_0.3s_ease,transform_0.3s_ease,padding_0.3s_ease] max-[921px]:[&.is-open]:max-h-[620px] max-[921px]:[&.is-open]:opacity-100 max-[921px]:[&.is-open]:[transform:translateY(0)] max-[921px]:[&.is-open]:p-(--space-lg)">
+      {navLinks.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
+      <li><a href="#contact-us" class="btn btn-primary btn-small group-[.scrolled]/header:bg-(--clr-accent) group-[.scrolled]/header:text-(--clr-white) group-[.scrolled]/header:hover:bg-(--bg-primary) group-[.scrolled]/header:hover:text-(--clr-black) group-[.scrolled]/header:hover:[border:1px_solid_var(--clr-black)] max-[921px]:hidden">{headerText.inquire}</a></li>
+    </ul>
+  </nav>
+</header>

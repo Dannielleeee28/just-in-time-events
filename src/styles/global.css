@@ -1,0 +1,12 @@
+/* Tailwind without its reset, so the finished design stays the same. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+@import "./states.css";
+@import "./animations.css";
+@import "./site.css" layer(components); /* so Tailwind classes can override it */
+/* The design already has its own .container, so stop Tailwind adding a second one. */
+@source not inline("{container,visible,table,transition}");
+/* Lets width/height on images reserve space without stretching them. */
+@layer base { :where(img) { height: auto; } }

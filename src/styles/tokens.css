@@ -1,0 +1,88 @@
+/* TOKENS: change colors, fonts and spacing here. */
+:root {
+  /* TYPOGRAPHIES */
+  --font-sans:
+    "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* FONT WEIGHTS */
+  --fw-light: 300;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* HEADING FONT SIZES */
+  --fs-h1: clamp(1rem, 2rem + 1.9196vw, 5.5rem); /* 45px - 88px */
+  --fs-h2: clamp(2rem, 1.8571rem + 0.7143vw, 3rem); /* 32px - 48px */
+  --fs-h3: 1.375rem; /* 22px */
+  --fs-h4: 1.25rem; /* 20px */
+  --fs-h5: 0.9375rem; /* 15px */
+
+  /* TEXT FONT SIZES */
+  --fs-base-text: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem); /* 16px - 18px */
+  --fs-base: 16px;
+  --fs-text-sm: 0.875rem; /* 14px */
+  --fs-text-xs: 0.75rem; /* 12px */
+
+  /* COLORS */
+  --clr-white: #fff;
+  --clr-black: #000;
+  --clr-text: #7a4858;
+  --clr-white-ghost: rgba(255, 255, 255, 0.8);
+  --clr-accent: #c95070;
+  --clr-accent-02: #ffc9d6;
+  --clr-section-heading: #8c2d4e;
+  --clr-eyebrow: #d4607a;
+  --clr-muted: #9e7080;
+  --clr-border: #ffd4de;
+
+  /* BACKGROUNDS */
+  --bg-primary: #fff;
+  --bg-secondary: #ffe0e6;
+  --bg-muted: #ffecee;
+
+  /* LINE HEIGHTS */
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.8;
+
+  /* SPACES */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 40px;
+  --space-2xl: 48px;
+  --space-3xl: 56px;
+
+  --nav-height: 100px;
+
+  /* BORDER RADIUS */
+  --br-xs: 4px;
+  --br-sm: 8px;
+  --br-md: 12px;
+  --br-lg: 16px;
+  --br-xl: 20px;
+  --br-full: 9999px;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-crd: 0 20px 40px rgba(201, 80, 112, 0.12);
+
+  /* TRANSITIONS */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* Lets Tailwind use them: text-accent, bg-muted, font-serif */
+@theme inline {
+  --color-accent: var(--clr-accent);
+  --color-heading: var(--clr-section-heading);
+  --color-muted: var(--bg-muted);
+  --font-serif: "Playfair Display", Georgia, serif;
+}

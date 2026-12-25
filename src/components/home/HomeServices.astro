@@ -1,0 +1,32 @@
+---
+/** HomeServices: one card per item in `services`.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeServices /> */
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+/** HOME SERVICES section. */
+import { services } from "../../data/home";
+import { homeServicesText } from "../../data/content";
+---
+
+<Section animation="fade-up"
+        class="section section--muted max-lg:py-10"
+        id="services"
+        aria-labelledby="services__title"
+      >
+        <div class="container">
+          <SectionHeader eyebrow={homeServicesText.whatWeOffer} title={homeServicesText.eventPlanningServices} accent={homeServicesText.tailoredToYou} intro={homeServicesText.whetherYouNeed} />
+
+          <div class="mt-(--space-3xl) grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-(--space-md)">
+            {services.map((service, i) => (
+  <article class:list={["group flex flex-col gap-(--space-md) rounded-(--br-md) bg-(--bg-primary) p-(--space-lg) [border:1px_solid_var(--bg-primary)] [transition:all_var(--transition-base)] hover:[border:0.5px_solid_var(--clr-accent-02)] hover:[transform:translateY(-8px)] hover:shadow-(--shadow-crd)"]}>
+    <div class="text-(length:--fs-h3) text-(--clr-accent)">✦</div>
+    <div class="services__card--title"><h3>{service.title}</h3></div>
+    <div class="services__description"><p class="fs-txt-sm">{service.description}</p></div>
+    <div class="[&_li]:mb-(--space-xs)"><ul class="fs-txt-sm">{service.features.map((f) => <li class="before:content-['—_']">{f}</li>)}</ul></div>
+    <a href="#contact-us" class="mt-auto text-(length:--fs-text-sm) uppercase [transition:var(--transition-base)] group-hover:text-(--clr-accent-02)">{homeServicesText.inquire}</a>
+  </article>
+))}
+          </div>
+        </div>
+      </Section>

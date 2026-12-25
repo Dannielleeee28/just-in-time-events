@@ -1,0 +1,42 @@
+---
+/** Footer: logo, menu links and copyright.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <Footer /> */
+import { navLinks } from "../../data/site";
+import { footerText } from "../../data/content";
+---
+
+<footer class="pt-20 pb-10">
+      <div class="container grid grid-cols-2 items-center justify-between max-[961px]:grid-cols-1 max-[961px]:gap-(--space-lg)">
+        <div class="flex flex-col gap-(--space-xs) max-[961px]:items-center">
+          <a href="/">
+            <img
+            src="/assets/brand/JIT-Logo.png"
+            alt={footerText.justInTime2}
+            width="250"
+            loading="lazy"
+          />
+          </a>
+          
+        </div>
+        <nav>
+          <ul class="flex gap-(--space-lg) max-[961px]:flex-col max-[961px]:items-center max-[961px]:justify-center max-[961px]:gap-(--space-md)">
+      {navLinks.map((item) => <li><a href={item.href} class="relative pb-1 text-(length:--fs-text-sm) uppercase before:absolute before:bottom-0 before:left-0 before:h-px before:w-0 before:bg-(--clr-accent) before:content-[''] before:[transition:var(--transition-base)] hover:before:w-full">{item.label}</a></li>)}
+    </ul>
+        </nav>
+      </div>
+      <div class="container mt-(--space-lg) flex items-center justify-between pt-(--space-lg) text-(length:--fs-text-xs) text-(--clr-muted) [border-top:1px_solid_var(--clr-border)] max-[961px]:flex-col max-[961px]:gap-(--space-xs) max-[961px]:text-center">
+        <p>{footerText.copyright} <span id="copyright-year">{new Date().getFullYear()}</span> {footerText.justInTime}</p>
+        <p>
+          {footerText.builtBy}
+          <a
+            href="https://www.facebook.com/DannielleMarvic28"
+            target="_blank" class="text-(--clr-accent) [transition:color_var(--transition-fast)] hover:text-(--clr-eyebrow)"
+            rel="noopener noreferrer"
+            >{footerText.dannielle}</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    

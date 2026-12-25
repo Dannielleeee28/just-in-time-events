@@ -1,0 +1,35 @@
+---
+/** HomeStories: one review card per item in `stories`.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeStories /> */
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+/** HOME STORIES section. */
+import { stories } from "../../data/home";
+import { homeStoriesText } from "../../data/content";
+---
+
+<Section animation="fade-up"
+        class="stories section section--muted max-[1024px]:[padding-block:40px]!"
+        id="stories"
+        aria-labelledby="stories__title"
+      >
+        <div class="container">
+          <SectionHeader eyebrow={homeStoriesText.clientStories} id="stories__title" title={homeStoriesText.wordsFrom} accent={homeStoriesText.ourCouplesClients} />
+          <div class="stories__cards grid [grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-(--space-xl)">
+            {stories.map((story, i) => (
+  <blockquote class:list={["stories_card shadow-(--shadow-crd) flex flex-col bg-(--clr-white) rounded-(--br-md) [padding:40px_36px] gap-(--space-lg)"]}>
+    <div class="stories__card--stars text-(--clr-accent) [font-size:var(--fs-text-sm)] [letter-spacing:4px]">★★★★★</div>
+    <p class="stories__card--message [font-family:var(--font-serif)] [font-size:16px] [font-style:italic] [line-height:var(--lh-relaxed)] text-(--clr-black)">{story.message}</p>
+    <footer class="stories__card--footer flex [flex-direction:row] items-center [margin-top:auto] [padding-top:var(--space-xl)] gap-(--space-sm) [border-top:1px_solid_var(--clr-border)]">
+      <img class="stories__card--avatar [width:52px] [height:52px] object-cover [flex-shrink:0] rounded-(--br-full) [border:2px_solid_var(--clr-accent-02)]" width={story.width} height={story.height} src={story.avatar} alt={story.alt} loading="lazy" />
+      <div>
+        <cite class="stories__card--name block [font-family:var(--font-serif)] [font-size:var(--fs-base)] [font-weight:var(--fw-medium)] text-(--clr-black)">{story.name}</cite>
+        <span class="stories__event block [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.06em] text-(--clr-muted) [margin-top:2px]">{story.event[0]} • <br />{story.event[1]}</span>
+      </div>
+    </footer>
+  </blockquote>
+))}
+          </div>
+        </div>
+      </Section>

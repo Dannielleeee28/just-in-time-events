@@ -1,0 +1,8 @@
+---
+/** SECTION: wrapper for a block of the page (`innerClass` lays out its content). The background stays still and
+ *  the inner div animates. Other attributes (id, class) go on <section>.
+ *  USAGE: <Section animation="zoom" id="process">...</Section> */
+interface Props { animation?: "fade-up" | "zoom"; innerClass?: string; [key: string]: unknown; }
+const { animation = "fade-up", innerClass, ...rest } = Astro.props;
+---
+<section {...rest}><div class={innerClass} data-animate={animation}><slot /></div></section>

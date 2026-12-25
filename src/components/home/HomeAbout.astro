@@ -1,0 +1,74 @@
+---
+/** HomeAbout: story, stats and photo.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeAbout /> */
+import Button from "../ui/Button.astro";
+import Section from "../ui/Section.astro";
+/** HOME ABOUT section. */
+import { homeAboutText } from "../../data/content";
+---
+
+<Section animation="zoom"
+        class="section max-lg:py-10"
+        id="about-us"
+        aria-labelledby="about-us__title"
+      >
+        <div class="container">
+          <div class="grid w-full grid-cols-1 justify-items-center gap-(--space-xl) lg:grid-cols-2 lg:items-center lg:justify-items-start">
+            <div class="relative w-full max-w-[600px] lg:max-w-[400px]">
+              <img
+                class="img br-lg block aspect-video h-auto w-full object-cover lg:aspect-auto lg:h-[600px]"
+                src="/assets/medias/images/JIT-About-Image-v1.jpg"
+                alt={homeAboutText.weddingOnBeach}
+                width="470"
+                loading="lazy"
+              />
+              <div class="absolute -right-[30px] -bottom-[30px] -z-1 hidden h-full w-full rounded-(--br-md) [border:2px_solid_var(--clr-accent-02)] lg:block" aria-hidden="true"></div>
+            </div>
+            <div class="flex flex-col gap-(--space-md)">
+              <p class="section-eyebrow">{homeAboutText.ourStory}</p>
+              <h2 id="about-us__title">
+                {homeAboutText.planningEvents} <br />
+                <span class="accent-em"
+                  >{homeAboutText.withHeart} <br />
+                  {homeAboutText.precision}</span
+                >
+              </h2>
+              <div class="max-w-[550px]">
+                <p>
+                  {homeAboutText.justInTime} <strong>{homeAboutText.justineAdelLaid}</strong>{homeAboutText.theStudioDelivers}
+                </p>
+                <br />
+                <p>
+                  {homeAboutText.withExperienceHandling}
+                </p>
+                <br />
+                <p>
+                  {homeAboutText.letUsBring}
+                  <em
+                    >{homeAboutText.getInTouch}</em
+                  >
+                </p>
+              </div>
+
+              <div class="flex gap-(--space-lg) py-(--space-md) [border-top:1px_solid_var(--clr-accent-02)] [border-bottom:1px_solid_var(--clr-accent-02)]">
+                <div class="stats flex flex-col">
+                  <span class="stats-number [font-family:var(--font-serif)] [font-size:32px] text-(--clr-accent)">{homeAboutText.n200}</span>
+                  <span class="stats-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.08em] uppercase">{homeAboutText.eventsPlanned}</span>
+                </div>
+                <div class="stats flex flex-col">
+                  <span class="stats-number [font-family:var(--font-serif)] [font-size:32px] text-(--clr-accent)">{homeAboutText.n10}</span>
+                  <span class="stats-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.08em] uppercase">{homeAboutText.yearsOfExcellence}</span>
+                </div>
+                <div class="stats flex flex-col">
+                  <span class="stats-number [font-family:var(--font-serif)] [font-size:32px] text-(--clr-accent)">{homeAboutText.n98}</span>
+                  <span class="stats-label [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.08em] uppercase">{homeAboutText.clientSatisfaction}</span>
+                </div>
+              </div>
+              <div class="mt-(--space-sm)">
+                <Button href="#contact-us" variant="secondary" class=" mobile-btn">{homeAboutText.workWithUs}</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>

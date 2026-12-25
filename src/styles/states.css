@@ -1,0 +1,25 @@
+/* Rules where one element reacts to another (e.g. hovering a card zooms its photo). */
+@layer utilities {
+.gallery__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+  will-change: transform;
+}
+.gallery__item:hover img {
+  transform: scale(1.05);
+}
+.gallery__item:hover .gallery__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gallery-modal.is-open .gallery-modal__inner {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+a.contact__detail-value:hover {
+  color: var(--clr-accent);
+}
+}

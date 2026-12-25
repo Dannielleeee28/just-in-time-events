@@ -1,0 +1,29 @@
+---
+/** HomeGallery: photo grid; a tile opens the popup (scripts/gallery.ts).
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeGallery /> */
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+/** HOME GALLERY section. */
+import { gallery } from "../../data/home";
+import { homeGalleryText } from "../../data/content";
+---
+
+<Section animation="zoom"
+        class="gallery section max-[1024px]:[padding-block:40px]!" innerClass="flex flex-col gap-(--space-3xl)"
+        id="events-reviews"
+        aria-labelledby="gallery__title"
+      >
+        <SectionHeader eyebrow={homeGalleryText.ourWork} id="gallery__title" title={homeGalleryText.aGlimpseInto} accent={homeGalleryText.ourCelebrations} class="container" />
+        <div class="gallery__grid grid [grid-template-columns:repeat(3,1fr)] [gap:4px] max-[769px]:[grid-template-columns:1fr]">
+          {gallery.map((item) => (
+  <figure data-gallery-item role="button" tabindex="0" class={item.classes} data-title={item.title} data-location={item.location}>
+    <img src={item.image} alt={item.alt} loading="lazy" />
+    <figcaption class="gallery__content absolute flex flex-col justify-end opacity-0 inset-0 [padding:28px] [background:linear-gradient(_to_top,rgba(20,15,8,0.72)_0%,transparent_60%_)] [transition:0.35s_cubic-bezier(0.4,0,0.2,1)]">
+      <span class="gallery__title [font-family:var(--font-serif)] [font-size:var(--fs-base)] text-(--clr-white) block mb-(--space-xs)">{item.title}</span>
+      <span class="gallery__location [font-size:var(--fs-text-xs)] [font-weight:var(--fw-medium)] [letter-spacing:0.1em] uppercase text-(--clr-accent-02)">{item.location}</span>
+    </figcaption>
+  </figure>
+))}
+        </div>
+      </Section>

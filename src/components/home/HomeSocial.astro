@@ -1,0 +1,26 @@
+---
+/** HomeSocial: the Facebook feed widget.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeSocial /> */
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+/** HOME SOCIAL section. */
+import { homeSocialText } from "../../data/content";
+---
+
+<Section animation="fade-up"
+        class="facebook section"
+        id="social"
+        aria-labelledby="social__title"
+      >
+        <div class="container">
+          <SectionHeader eyebrow={homeSocialText.stayConnected} id="social__title" title={homeSocialText.latestFromFacebook} intro={homeSocialText.followOurJourney} />
+          <div class="fb-widget ">
+            <div
+              class="sk-ww-facebook-page-posts"
+              data-embed-id="25670674"
+            ></div>
+            <script is:inline src="https://widgets.sociablekit.com/facebook-page-posts/widget.js"></script>
+          </div>
+        </div>
+      </Section>

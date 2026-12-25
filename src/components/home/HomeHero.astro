@@ -1,0 +1,33 @@
+---
+/** HomeHero: first screen with the only <h1>.
+ *  Wording: src/data. Style: Tailwind classes below.
+ *  USAGE: <HomeHero /> */
+import { homeHeroText } from "../../data/content";
+---
+
+<section class="section relative flex h-svh min-h-[600px] items-center justify-center overflow-hidden" id="hero" aria-labelledby="hero__title">
+        <div class="absolute inset-0 bg-[url(/assets/medias/images/JIT-Home-Hero-v1.png)] bg-cover bg-center bg-no-repeat" aria-hidden="true"></div>
+        <div class="container flex flex-col items-center justify-center">
+          <div class="relative z-2 inline-flex max-w-[800px] flex-col items-center gap-(--space-sm) text-center whitespace-nowrap">
+            <h1 id="hero__title" class="opacity-0 [animation:heroFadeUp_0.9s_cubic-bezier(0.16,1,0.3,1)_0.25s_forwards]">
+              <em class="block flex-wrap text-[#8c2d4e] max-[481px]:text-[28px]"
+                >{homeHeroText.letSMake} <br />
+                {homeHeroText.specialOccasion}
+                <img
+                  class="!inline-block -ml-[100px] align-middle max-[769px]:-ml-10 max-[769px]:w-[250px] max-[481px]:w-[180px]"
+                  src="/assets/brand/JIT-Logo.png"
+                  alt={homeHeroText.justInTime}
+                  width="500"
+              /></em>
+            </h1>
+            <a
+              class="absolute -bottom-[20%] left-1/2 z-2 flex flex-col items-center gap-2.5 text-[0.65rem] font-medium tracking-[0.18em] uppercase text-white/50 [transform:translate(-50%,50%)] opacity-0"
+              href="#about-us"
+              aria-label={homeHeroText.scrollToAbout}
+            >
+              <span class="block h-12 w-px bg-[linear-gradient(transparent,rgba(255,255,255,0.5))]"></span>
+              <span aria-hidden="true">{homeHeroText.scroll}</span>
+            </a>
+          </div>
+        </div>
+      </section>
